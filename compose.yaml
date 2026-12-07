@@ -1,5 +1,6 @@
 services:
   cloudflare-ddns:
+    user: "1000:1000"
     restart: always
     container_name: cloudflare-ddns
     image: timothyjmiller/cloudflare-ddns:latest
@@ -63,75 +64,8 @@ services:
       - caddy-data:/data
       - caddy-config:/config
 
-  minecraft-proxy:
-    restart: always
-    container_name: minecraft-proxy
-    image: itzg/mc-proxy
-    environment:
-      TYPE: VELOCITY
-      REPLACE_ENV_VARIABLES: "true"
-      CFG_MOTD: "Server hosted by &4&kaaa&k &4&lAmber &kaaa&k&r
-
-        Like the server? support at &b&nko-fi.com/coder2195"
-    ports:
-      - "25565:25565"
-    volumes:
-      - ./minecraft/velocity.toml:/config/velocity.toml
-      - ./secrets/velocity-secret.txt:/config/forwarding.secret
-      - minecraft-proxy:/server
-
-  minecraft-setup:
-    container_name: minecraft-setup
-    build: ./minecraft/
-    volumes:
-      - amber-smp:/amber-smp
-      - pumpkin-anarchy:/pumpkin-anarchy
-      - ./minecraft/pumpkin-anarchy:/template/pumpkin-anarchy
-      - ./minecraft/amber-smp:/template/amber-smp
-    secrets:
-      - velocity-secret
-      - rcon-password
-
-  amber-smp:
-    depends_on:
-      minecraft-setup:
-        condition: service_completed_successfully
-        restart: true
-    restart: always
-    container_name: amber-smp
-    image: itzg/minecraft-server:latest
-    volumes:
-      - amber-smp:/data
-    environment:
-      TYPE: LEAF
-      VERSION: 26.3
-      ONLINE_MODE: FALSE
-      EULA: TRUE
-      DEBUG: TRUE
-      SYNC_SKIP_NEWER_IN_DESTINATION: false
-
-  pumpkin-anarchy:
-    depends_on:
-      minecraft-setup:
-        condition: service_completed_successfully
-        restart: true
-    ports:
-      - "27000:25565"
-    restart: always
-    image: "ghcr.io/pumpkin-mc/pumpkin:latest"
-    container_name: pumpkin-anarchy
-    volumes:
-      - pumpkin-anarchy:/pumpkin
-    security_opt:
-      - no-new-privileges:true
-    stdin_open: true
-    tty: true
-    cap_drop:
-      - ALL
-    read_only: true
-
   wakapi:
-    user: "root:root"
+    user: "1000:1000"
     init: true
     restart: always
     container_name: wakapi
