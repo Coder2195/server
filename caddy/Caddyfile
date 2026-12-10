@@ -33,5 +33,9 @@ wakapi.coder2195.dev, wakapi.amb3r.li {
   reverse_proxy wakapi:3000
 }
 
+pelican.coder2195.dev, pelican.amb3r.li {
+  reverse_proxy pelican-panel
+}
+
 # Import additional caddy config files in /etc/caddy/conf.d/
 import /etc/caddy/conf.d/*

@@ -10,6 +10,7 @@ MTU = 1360
 
 # this is for allowing two connections ig idfk
 PostUp = sysctl -w net.ipv4.conf.all.rp_filter=2
+PostUp = sysctl -w net.ipv4.conf.default.rp_filter=2
 PostUp = sysctl -w net.ipv4.conf.wg0.rp_filter=2
 
 # routing or smth
@@ -19,6 +20,8 @@ PostUp = ip route replace default dev %i table 200
 # routing docker container stuff
 PostUp = iptables -t mangle -A PREROUTING -i %i -j CONNMARK --set-mark 200
 PostUp = iptables -t mangle -A PREROUTING -i br-+ -j CONNMARK --restore-mark
+PostUp = iptables -t mangle -A PREROUTING -i docker+ -j CONNMARK --restore-mark
+PostUp = iptables -t mangle -A PREROUTING -i pelican+ -j CONNMARK --restore-mark
 PostUp = iptables -t mangle -A OUTPUT -j CONNMARK --restore-mark
 PostUp = ip rule add fwmark 200 table 200
 
@@ -33,8 +36,9 @@ PostDown = ip rule del fwmark 200 table 200 2>/dev/null || true
 PostDown = ip route flush table 200 2>/dev/null || true
 PostDown = iptables -t mangle -D PREROUTING -i %i -j CONNMARK --set-mark 200 2>/dev/null || true
 PostDown = iptables -t mangle -D PREROUTING -i br-+ -j CONNMARK --restore-mark 2>/dev/null || true
+PostDown = iptables -t mangle -D PREROUTING -i docker+ -j CONNMARK --restore-mark 2>/dev/null || true
+PostDown = iptables -t mangle -D PREROUTING -i pelican+ -j CONNMARK --restore-mark 2>/dev/null || true
 PostDown = iptables -t mangle -D OUTPUT -j CONNMARK --restore-mark 2>/dev/null || true
-
 
 [Peer]
 PublicKey = VPS_PUBLIC_KEY

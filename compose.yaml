@@ -9,7 +9,8 @@ services:
     network_mode: 'host'
     environment:
       CLOUDFLARE_API_TOKEN_FILE: /run/secrets/cloudflare-api-token
-      DOMAINS: server.coder2195.dev
+      DOMAINS: server.coder2195.dev,minecraft.coder2195.dev
+  
     secrets:
       - cloudflare-api-token
 
@@ -90,6 +91,21 @@ services:
     secrets:
     - wakapi-salt
     - spacemail-password
+
+  pelican-panel:
+    container_name: pelican-panel
+    image: ghcr.io/pelican/panel:latest
+    restart: always 
+    volumes:
+      - pelican-data:/pelican-data
+      - pelican-logs:/var/www/html/storage/logs
+      - pelican-plugins:/var/www/html/plugins
+    environment:
+      XDG_DATA_HOME: /pelican-data
+      APP_URL: "https://pelican.coder2195.dev"
+      BEHIND_PROXY: "true"
+      TRUSTED_PROXIES: "172.17.0.0/16"
+      LE_EMAIL: "contact@coder2195.dev"
          
     
 volumes:
@@ -100,6 +116,9 @@ volumes:
   pumpkin-anarchy:
   minecraft-proxy:
   wakapi-data:
+  pelican-data:
+  pelican-logs:
+  pelican-plugins:
 
 secrets:
   cloudflare-api-token:
