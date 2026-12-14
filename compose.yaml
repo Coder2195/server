@@ -83,7 +83,7 @@ services:
       WAKAPI_MAIL_SMTP_HOST: "mail.spacemail.com"
       WAKAPI_MAIL_SMTP_PORT: 465
       WAKAPI_MAIL_SENDER: Wakapi <noreply@coder2195.dev>
-      WAKAPI_MAIL_SMTP_USER: contact@coder2195.dev
+      WAKAPI_MAIL_SMTP_USER: me@coder2195.dev
       WAKAPI_MAIL_SMTP_PASS_FILE: "/run/secrets/spacemail-password"
       WAKAPI_MAIL_SMTP_TLS: true
     volumes: 
@@ -104,8 +104,8 @@ services:
       XDG_DATA_HOME: /pelican-data
       APP_URL: "https://pelican.coder2195.dev"
       BEHIND_PROXY: "true"
-      TRUSTED_PROXIES: "172.17.0.0/16"
-      LE_EMAIL: "contact@coder2195.dev"
+      TRUSTED_PROXIES: "172.18.0.0/16"
+      LE_EMAIL: "me@coder2195.dev"
          
     
 volumes:
