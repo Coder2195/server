@@ -10,6 +10,8 @@ services:
     environment:
       CLOUDFLARE_API_TOKEN_FILE: /run/secrets/cloudflare-api-token
       DOMAINS: server.coder2195.dev,minecraft.coder2195.dev
+      IP4_PROVIDER: 'local'
+      IP6_PROVIDER: 'local'
   
     secrets:
       - cloudflare-api-token
